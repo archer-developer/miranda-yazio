@@ -79,13 +79,7 @@ func (c *Client) GetRecipe(ctx context.Context, id string) (*Recipe, error) {
 	if len(dto.Servings) > 0 {
 		recipe.Servings = make([]RecipeServing, len(dto.Servings))
 		for i, s := range dto.Servings {
-			recipe.Servings[i] = RecipeServing{
-				ProductID: s.ProductID,
-				Name:      s.Name,
-				Producer:  s.Producer,
-				BaseUnit:  s.BaseUnit,
-				Amount:    s.Amount,
-			}
+			recipe.Servings[i] = RecipeServing(s)
 		}
 	}
 

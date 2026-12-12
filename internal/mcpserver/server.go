@@ -705,15 +705,15 @@ type GetRecipeInput struct {
 }
 
 type RecipeDetail struct {
-	RecipeID        string          `json:"recipe_id"`
-	Name            string          `json:"name"`
-	PortionCount    float64         `json:"portion_count"`
-	EnergyKcal      float64         `json:"energy_kcal_total"`
-	ProteinG        float64         `json:"protein_g_total"`
-	FatG            float64         `json:"fat_g_total"`
-	CarbG           float64         `json:"carb_g_total"`
-	Ingredients     []IngredientInfo `json:"ingredients"`
-	Instructions    []string        `json:"instructions,omitempty"`
+	RecipeID     string           `json:"recipe_id"`
+	Name         string           `json:"name"`
+	PortionCount float64          `json:"portion_count"`
+	EnergyKcal   float64          `json:"energy_kcal_total"`
+	ProteinG     float64          `json:"protein_g_total"`
+	FatG         float64          `json:"fat_g_total"`
+	CarbG        float64          `json:"carb_g_total"`
+	Ingredients  []IngredientInfo `json:"ingredients"`
+	Instructions []string         `json:"instructions,omitempty"`
 }
 
 type IngredientInfo struct {

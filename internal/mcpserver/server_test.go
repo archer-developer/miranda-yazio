@@ -49,31 +49,31 @@ type fakeYazioClient struct {
 	removeCalled bool
 
 	// Recipe fields.
-	recipeIDs        []string
-	listRecipesErr   error
-	recipe           *yazio.Recipe
-	getRecipeErr     error
-	gotRecipeID      string
-	createdRecipeID  string
-	createRecipeErr  error
-	gotRecipeName    string
-	gotPortionCount  int
-	gotIngredients   []yazio.RecipeIngredient
-	gotTotalNutrients yazio.Nutrients
-	deleteRecipeErr  error
+	recipeIDs          []string
+	listRecipesErr     error
+	recipe             *yazio.Recipe
+	getRecipeErr       error
+	gotRecipeID        string
+	createdRecipeID    string
+	createRecipeErr    error
+	gotRecipeName      string
+	gotPortionCount    int
+	gotIngredients     []yazio.RecipeIngredient
+	gotTotalNutrients  yazio.Nutrients
+	deleteRecipeErr    error
 	deleteRecipeCalled bool
 	gotDeleteRecipeID  string
 
-	addRecipePortionErr     error
-	addRecipePortionCalled  bool
-	gotAddRecipeID          string
-	gotAddPortions          float64
-	gotAddRecipeMealType    string
-	gotAddRecipeDate        time.Time
+	addRecipePortionErr    error
+	addRecipePortionCalled bool
+	gotAddRecipeID         string
+	gotAddPortions         float64
+	gotAddRecipeMealType   string
+	gotAddRecipeDate       time.Time
 
-	removeRecipePortionErr     error
-	removeRecipePortionCalled  bool
-	gotRemoveRecipeEntryID     string
+	removeRecipePortionErr    error
+	removeRecipePortionCalled bool
+	gotRemoveRecipeEntryID    string
 
 	dailyGoals    yazio.Nutrients
 	dailyGoalsErr error
@@ -509,8 +509,8 @@ func TestCreateRecipeHandler_FetchesProductsAndComputesNutrients(t *testing.T) {
 	handler := createRecipeHandler(clients, usersOf(clients), testLogger())
 
 	_, out, err := handler(context.Background(), nil, CreateRecipeInput{
-		User:  testUser,
-		Name:  "Chicken Bake",
+		User: testUser,
+		Name: "Chicken Bake",
 		Ingredients: []IngredientInput{
 			{ProductID: "p1", AmountGrams: 300},
 			{ProductID: "p1", AmountGrams: 200}, // same product twice to keep fake simple

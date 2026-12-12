@@ -9,7 +9,6 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-
 func TestClient_ListRecipes_ParsesIDArray(t *testing.T) {
 	api := &fakeAPI{
 		oauthHandler: tokenReply("access-1", "refresh-1"),
@@ -88,11 +87,11 @@ func TestClient_GetRecipe_NotFound(t *testing.T) {
 
 func TestClient_CreateRecipe_SendsExpectedBody(t *testing.T) {
 	type reqBody struct {
-		ID           string         `json:"id"`
-		Name         string         `json:"name"`
-		PortionCount int            `json:"portion_count"`
-		Instructions []string       `json:"instructions"`
-		Servings     []map[string]any `json:"servings"`
+		ID           string             `json:"id"`
+		Name         string             `json:"name"`
+		PortionCount int                `json:"portion_count"`
+		Instructions []string           `json:"instructions"`
+		Servings     []map[string]any   `json:"servings"`
 		Nutrients    map[string]float64 `json:"nutrients"`
 	}
 
